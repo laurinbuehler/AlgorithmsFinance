@@ -77,7 +77,7 @@ A separate cProfile run (one replay per engine on buildup 100,000, seed 42; `res
 
 ## 7. Conclusion and reproduction
 
-All four engines produce identical results on every tested workload and match the oracle. At 10,000–100,000 events, Bonacker's two variants are fastest and within noise of each other; at 100,000 events, B3r needs 1.35× their time and Voronkov's v2 1.61× (geometric mean over scenarios). All engines scale linearly; validation sets the absolute time level, while the gaps between engines come from extra per-event work (call layers, type checks, per-order dicts), not from the price index.
+All four engines produce identical results on every tested workload and match Version A on all 31 files up to 10,000 events. At 10,000–100,000 events, Bonacker's two variants are fastest and within noise of each other; at 100,000 events, B3r needs 1.35× their time and Voronkov's v2 1.61× (geometric mean over scenarios). All engines scale linearly; validation sets the absolute time level, while the gaps between engines come from extra per-event work (call layers, type checks, per-order dicts), not from the price index.
 
 Code, saved results and notes: <https://github.com/laurinbuehler/AlgorithmsFinance/tree/cf5d6b04eab660a249aa54e6daacd41ff9679f12/Submissions/BuehlerLaurin/Review_Assignment1> (measured at commit `204f1b0`). To reproduce, create a CPython venv (standard library only; measured with 3.13.15), then run the four phases from the repository root in PowerShell:
 
