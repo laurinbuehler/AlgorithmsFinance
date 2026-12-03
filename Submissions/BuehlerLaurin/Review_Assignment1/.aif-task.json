@@ -1,0 +1,14 @@
+{
+  "pkg": "review",
+  "branch": "review-a1-buehler",
+  "code_dir": "code",
+  "solution_paths": [
+    "code",
+    "requirements.txt",
+    "pytest.ini"
+  ],
+  "supplied_paths": [
+    "Submissions/VoronkovMaksim",
+    "Submissions/BonackerMaurice"
+  ]
+}
