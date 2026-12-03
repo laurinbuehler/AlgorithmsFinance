@@ -66,7 +66,7 @@ Laurin's Version A (`lob.book_a.OrderBookA`) serves only as the correctness orac
 
 ## 5. Why the gaps
 
-A separate cProfile run (one replay per engine on buildup 100,000, seed 42; `results/profile_*.txt`) attributes most of the time to per-event overhead rather than to the price index. Input validation takes 1.101 of 1.905 s profiled for E1, 0.879 of 1.615 s for E2, 0.884 of 1.639 s for E3 and 0.903 of 1.728 s for E4. Best-price lookups take only 0.036–0.087 s. The remaining differences come from how much work each event does: E1 makes two `all()` generator passes and stores each order as a dict inside a dict per level, while E4 calls `isinstance` 900,000 times and passes through three call layers per event. E2/E3 store orders in `__slots__` objects with one validation function, which also explains their lower memory.
+A separate cProfile run (one replay per engine on buildup 100,000, seed 42; `results/profile_*.txt`) shows that the price index is not where time goes: best-price lookups take only 0.036–0.087 s. Input validation is the largest single cost in every engine. It is similar for E2, E3 and E4 (0.879 / 0.884 / 0.903 s) and higher for E1 (1.101 s), so it explains the absolute time level, not the gap between E2–E4. That gap comes from extra per-event work: E4 passes through three call layers per event and calls `isinstance` 900,000 times. E1 also makes two `all()` generator passes per event and stores each order as a dict inside a dict per level, which also explains its higher memory; E2/E3 use `__slots__` objects. Profiler overhead compresses the differences: the profiled totals are 1.615 s (E2) vs 1.728 s (E4), while the measured runtimes differ by 1.3× on this cell (1.35× geometric mean). Profile shares are therefore only indicative.
 
 ## 6. Limitations
 
@@ -77,11 +77,11 @@ A separate cProfile run (one replay per engine on buildup 100,000, seed 42; `res
 
 ## 7. Conclusion and reproduction
 
-All four engines produce identical results on every tested workload and match the oracle. At 10,000–100,000 events, Bonacker's two variants are fastest and within noise of each other; at 100,000 events, B3r needs 1.35× their time and Voronkov's v2 1.61× (geometric mean over scenarios). All engines scale linearly, and the runtime gaps come from per-event validation and object overhead rather than from the price index.
+All four engines produce identical results on every tested workload and match the oracle. At 10,000–100,000 events, Bonacker's two variants are fastest and within noise of each other; at 100,000 events, B3r needs 1.35× their time and Voronkov's v2 1.61× (geometric mean over scenarios). All engines scale linearly; validation sets the absolute time level, while the gaps between engines come from extra per-event work (call layers, type checks, per-order dicts), not from the price index.
 
-Reproduce on branch `review-a1-buehler` (measured at commit `204f1b0`) from the repository root in PowerShell, using a CPython 3.13.15 venv (standard library only):
+Code, saved results and notes: <https://github.com/laurinbuehler/AlgorithmsFinance/tree/cf5d6b04eab660a249aa54e6daacd41ff9679f12/Submissions/BuehlerLaurin/Review_Assignment1> (measured at commit `204f1b0`). To reproduce, create a CPython venv (standard library only; measured with 3.13.15), then run the four phases from the repository root in PowerShell:
 
 ```powershell
-$py = "Submissions\BuehlerLaurin\Review_Assignment1\scratch\.venv\Scripts\python.exe"
-foreach ($phase in "data", "check", "timing", "memory") { & $py -B Submissions\BuehlerLaurin\Review_Assignment1\bench\run_review.py $phase }
+py -3.13 -m venv $env:TEMP\venv-review
+foreach ($phase in "data", "check", "timing", "memory") { & $env:TEMP\venv-review\Scripts\python.exe -B Submissions\BuehlerLaurin\Review_Assignment1\bench\run_review.py $phase }
 ```
