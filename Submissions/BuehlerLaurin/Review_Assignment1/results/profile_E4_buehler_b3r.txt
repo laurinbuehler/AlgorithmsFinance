@@ -1,0 +1,24 @@
+cProfile, E4_buehler_b3r, buildup_100000_s42, one replay, sorted by tottime (profiler overhead inflates call-heavy code; use for shares, not for runtime)
+         2306002 function calls in 1.728 seconds
+
+   Ordered by: internal time
+   List reduced from 18 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   100000    0.499    0.000    0.903    0.000 validation.py:44(validate)
+   100000    0.214    0.000    0.352    0.000 book_b3.py:104(_rest)
+   300000    0.181    0.000    0.275    0.000 validation.py:92(_positive_int)
+   100000    0.151    0.000    0.624    0.000 book_b.py:151(_submit)
+   900000    0.147    0.000    0.147    0.000 {built-in method builtins.isinstance}
+   100000    0.106    0.000    1.634    0.000 book_b.py:88(_process)
+   100000    0.085    0.000    0.121    0.000 book_b3.py:64(_match)
+   100000    0.075    0.000    0.075    0.000 {method '__contains__' of 'dict' objects}
+   100000    0.055    0.000    0.055    0.000 {method 'get' of 'dict' objects}
+   100000    0.049    0.000    1.683    0.000 book_b.py:76(process)
+        1    0.045    0.045    1.728    1.728 run_review.py:236(replay)
+   100000    0.044    0.000    0.044    0.000 {method 'append' of 'collections.deque' objects}
+   100000    0.036    0.000    0.036    0.000 book_b3.py:44(_best_price)
+   100000    0.036    0.000    0.036    0.000 book_b.py:17(__init__)
+     2000    0.002    0.000    0.002    0.000 book_b.py:29(__init__)
+
+
